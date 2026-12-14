@@ -124,6 +124,8 @@
   .log .race{font-weight:500}
   .log .meta{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right}
   .log.play .dist{color:var(--moss)}
+  .log:not(.play) .row{grid-template-columns:58px 1fr;row-gap:2px}
+  .log:not(.play) .meta{grid-column:2;text-align:left}
   .legend{display:flex;gap:18px;font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
   .legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--org);vertical-align:middle;margin-right:6px}
   .legend i.t{border-top:3px dashed var(--moss)}
