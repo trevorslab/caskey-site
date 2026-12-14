@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trevor Caskey, Ph.D. — Models, Miles & Sunrises</title>
+<meta name="description" content="Trevor Caskey, Ph.D. — Modeling & simulation, systems engineering, and teaching. Ultra runner and hard rock fan.">
+<meta property="og:title" content="Trevor Caskey, Ph.D.">
+<meta property="og:description" content="Models complex systems. Plays them loud. Runs them long.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--sun:#ffc857;--bg:#0b1424;--bg2:#111d33;--ink:#f6efe4;--dim:#93a0b8;--line:#22314d;--org:#ff7a59;--moss:#4fc3c0;
+        --sans:'Space Grotesk',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+  a{color:inherit}
+  nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;
+      background:#0b1424cc;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .logo{font-family:var(--mono);font-weight:700;text-decoration:none;letter-spacing:1px}
+  .logo i{font-style:normal;color:var(--org)}
+  nav ul{list-style:none;display:flex;gap:26px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
+  nav a{text-decoration:none;color:var(--dim)} nav a:hover{color:var(--org)}
+
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:0 28px 80px;overflow:hidden}
+  #sea{position:absolute;inset:0;width:100%;height:100%}
+  .dawn{position:absolute;right:28px;bottom:80px;z-index:3;width:330px;background:#0b1424cc;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .dawn h4{font-size:11px;letter-spacing:2px;color:var(--sun);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+  .dawn h4 span{color:var(--dim);font-weight:400}
+  .dawn .sr{display:grid;grid-template-columns:1fr auto auto;gap:2px 10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .dawn .sr b{font-family:var(--sans);font-size:13px;color:var(--ink);font-weight:500}
+  .dawn .sr .tm{font-size:16px;color:var(--sun);font-weight:700}
+  .dawn .sr small{grid-column:1/-1;font-size:10px}
+  .dawn label{display:grid;grid-template-columns:52px 1fr 62px;gap:8px;align-items:center;margin-top:8px;text-transform:uppercase;letter-spacing:1px}
+  .dawn input{accent-color:var(--org);width:100%}
+  .dawn .rd{margin-top:8px;color:var(--moss)}
+  .dctl{margin-top:4px}
+  .dctl[open] summary{margin-bottom:4px}
+  .dctl summary{cursor:pointer;list-style:none;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+  .dctl summary::-webkit-details-marker{display:none}
+  .dctl summary::after{content:"+";color:var(--sun);font-size:14px}
+  .dctl[open] summary::after{content:"−"}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1424e6 6%,#0b142400 55%),linear-gradient(0deg,#0b1424 0%,#0b142400 30%)}
+  .hero-in{position:relative;z-index:2;max-width:800px}
+  .coords{font-family:var(--mono);font-size:12px;color:var(--moss);letter-spacing:2px;margin-bottom:18px}
+  h1{font-size:clamp(54px,10vw,132px);line-height:.92;font-weight:700;letter-spacing:-3px}
+  h1 span{color:var(--org)}
+  .lede{font-size:clamp(18px,2.2vw,24px);color:#d4cdc4;margin-top:22px;max-width:640px}
+  .lede b{color:var(--org);font-weight:500} .lede em{font-style:normal;color:var(--moss)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);padding:6px 12px;border-radius:99px;background:#0b142499}
+  .chip b{color:var(--org)}
+
+  section{max-width:1160px;margin:0 auto;padding:110px 28px 30px}
+  .eyebrow{font-family:var(--mono);font-size:12px;color:var(--org);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+  h2{font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-1.5px;margin-bottom:34px;font-weight:700}
+
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
+  .about p{font-size:18px;color:#d4cdc4;margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-top:24px}
+  .stat{padding:20px 22px;border:1px solid var(--line)}
+  .stat .n{font-family:var(--mono);font-size:34px;font-weight:700;line-height:1}
+  .stat .n small{font-size:14px;color:var(--org)}
+  .stat .l{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:6px}
+  .live{background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .live-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:1px}
+  .live-h b{color:var(--ink);font-weight:700}
+  .live .rec{color:var(--org);letter-spacing:2px}
+  .live .rec::before{content:"●";margin-right:6px;animation:blink 1.2s steps(2) infinite}
+  .live canvas{display:block;width:100%;height:360px;background:#08101e;cursor:crosshair}
+  .live-f{display:grid;grid-template-columns:1fr 1fr auto;gap:10px 18px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .live-f label{display:flex;flex-direction:column;gap:4px;text-transform:uppercase;letter-spacing:1px}
+  .live-f input{accent-color:var(--org);width:100%}
+  .live-f button{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+  .live-f button:hover{border-color:var(--org);color:var(--org)}
+  .live-cap{padding:0 16px 14px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .live-cap i{font-style:normal;color:var(--org)} .live-cap u{text-decoration:none;color:var(--moss)}
+  .meter{display:inline-block;width:70px;height:6px;background:var(--line);border-radius:9px;vertical-align:middle;margin-left:6px;overflow:hidden}
+  .meter i{display:block;height:100%;width:0;background:var(--org);transition:width .3s}
+  @keyframes blink{50%{opacity:0}}
+
+  /* Course profile */
+  .course{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:26px 20px 18px}
+  .course-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+  #profile{width:100%;height:auto;display:block;overflow:visible}
+  .aid{cursor:pointer} .aid circle{transition:r .2s} .aid.on circle{r:9}
+  .legs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 18px;margin-top:22px}
+  .leg{border-top:3px solid var(--line);padding-top:10px;cursor:pointer;transition:border-color .2s}
+  .leg.on,.leg:hover{border-color:var(--org)}
+  .leg .yr{font-family:var(--mono);font-size:11px;color:var(--moss)}
+  .leg h3{font-size:17px;line-height:1.2;margin:4px 0}
+  .leg p{font-size:13px;color:var(--dim)}
+  .leg.now{border-color:var(--org);background:linear-gradient(180deg,#ff7a5914,transparent 80%);padding:10px 12px 12px;border-radius:0 0 10px 10px}
+  .leg.now .yr{color:var(--org)}
+  .leg.now h3{font-size:22px}
+  .tagnow{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;background:var(--org);color:#111;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:middle}
+
+  /* Splits */
+
+  .edu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+  .bib{--c1:#333;--c2:#999;background:var(--ink);color:#111;border-radius:10px;position:relative;overflow:hidden;border-bottom:6px solid var(--c2)}
+  .bib::before,.bib::after{content:"";position:absolute;top:10px;width:8px;height:8px;border-radius:50%;background:var(--bg);z-index:2}
+  .bib::before{left:10px}.bib::after{right:10px}
+  .bib .band{background:var(--c1);color:#fff;display:flex;align-items:center;gap:12px;padding:14px 24px 12px 28px;border-bottom:3px solid var(--c2)}
+  .bib .mono{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c2);color:var(--c1);display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:-.5px;box-shadow:0 0 0 2px #fff3}
+  .bib .sch{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;line-height:1.3}
+  .bib .body{padding:14px 20px 18px}
+  .bib .no{font-family:var(--mono);font-weight:700;font-size:40px;line-height:1;color:var(--c1)}
+  .bib h3{font-size:17px;margin-top:6px}
+  .bib p{font-size:13px;color:#555}
+
+  .xtrain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .sides{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .sides .pill{font-size:10px;padding:6px 10px}
+  .x{border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--bg2)}
+  .x .ic{font-family:var(--mono);font-size:12px;color:var(--org);letter-spacing:2px}
+  .x h3{font-size:26px;margin:6px 0 8px}
+  .x p{color:#bdb9ad;font-size:15px}
+  .log{margin-top:18px;border-top:1px solid var(--line)}
+  .log .row{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+  .log .dist{font-family:var(--mono);font-size:12px;color:var(--org);font-weight:700}
+  .log .race{font-weight:500}
+  .log .meta{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right}
+  .log.play .dist{color:var(--moss)}
+  .legend{display:flex;gap:18px;font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+  .legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--org);vertical-align:middle;margin-right:6px}
+  .legend i.t{border-top:3px dashed var(--moss)}
+  .track-h{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:2px;margin-top:6px}
+  .leg.teach{border-top-style:dashed}
+  .leg.teach .yr{color:var(--moss)}
+  .leg.teach.now{border-color:var(--moss);border-top-style:solid;background:linear-gradient(180deg,#4fc3c014,transparent 80%)}
+  .leg.teach.now .tagnow{background:var(--moss)}
+
+  .kit{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .item{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg2);position:relative;transition:border-color .2s,transform .2s}
+  .item:hover{border-color:var(--org);transform:translateY(-3px)}
+  .item .cat{font-family:var(--mono);font-size:11px;color:var(--org);letter-spacing:2px;text-transform:uppercase}
+  .item .glyph{position:absolute;top:18px;right:20px;font-family:var(--mono);font-size:22px;color:var(--line)}
+  .item h3{font-size:20px;line-height:1.2;margin:10px 0 6px}
+  .item p{font-size:14px;color:#bdb9ad}
+  .item dl{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;font-family:var(--mono);font-size:11px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+  .item dt{color:var(--dim);text-transform:uppercase} .item dd{color:var(--ink);text-align:right}
+  .item h3.sub{font-size:17px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .kit-note{margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  /* ---------- Research: playable papers ---------- */
+  .paper{border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden;margin-bottom:24px}
+  .paper-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;padding:22px 22px 14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  .paper-h{cursor:pointer;position:relative;padding-right:56px!important}
+  .paper-h::after{content:"−";position:absolute;right:22px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--org);font-family:var(--mono);font-size:15px}
+  .paper.closed .paper-h::after{content:"+"}
+  .paper.closed .paper-h{border-bottom:none}
+  .paper-h:hover::after,.paper-h:focus-visible::after{border-color:var(--org)}
+  .paper-h .ic{font-family:var(--mono);font-size:11px;color:var(--org);letter-spacing:2px;text-transform:uppercase}
+  .paper-h h3{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin-top:4px}
+  .cite{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.5;max-width:420px}
+  .cite a{color:var(--moss)} .cite a:hover{color:var(--org)}
+  .paper-b{display:grid;grid-template-columns:1.15fr 1fr}
+  .paper-b > div{min-width:0}
+  .viz{position:relative;border-right:1px solid var(--line);background:#08101e}
+  .viz canvas{display:block;width:100%;height:320px}
+  .viz .tag{position:absolute;left:12px;top:10px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:1px}
+  .viz .tag b{color:var(--ink)}
+  .side{display:flex;flex-direction:column}
+  .side canvas{display:block;width:100%;height:190px}
+  .side .ctl{padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .side .ctl .lab{width:100%;text-transform:uppercase;letter-spacing:1px}
+  .pill{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}
+  .pill:hover{border-color:var(--org);color:var(--org)}
+  .pill.on{background:var(--org);border-color:var(--org);color:#111}
+  .pill.go{border-color:var(--moss);color:var(--moss)}
+  .side input[type=range]{accent-color:var(--org);flex:1;min-width:120px}
+  .readout{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 16px 0;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .readout b{display:block;font-size:20px;color:var(--ink);font-family:var(--sans)}
+  .readout b.o{color:var(--org)}
+  .take{padding:14px 22px 18px;border-top:1px solid var(--line);font-size:14px;color:#bdb9ad}
+  .take b{color:var(--ink);font-weight:500}
+  .take small{display:block;margin-top:6px;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+  .key{display:flex;flex-wrap:wrap;gap:14px;padding:10px 16px 0;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+  .key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .finish{text-align:center;padding-bottom:120px}
+  .finish h2{font-size:clamp(44px,8vw,96px)}
+  .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .cta a{font-family:var(--mono);text-transform:uppercase;letter-spacing:1px;font-size:13px;text-decoration:none;padding:14px 22px;border:1px solid var(--line);border-radius:99px;transition:.2s}
+  .cta a:first-child{background:var(--org);border-color:var(--org);color:#111;font-weight:700}
+  .cta a:hover{border-color:var(--org);transform:translateY(-2px)}
+  footer{border-top:1px solid var(--line);padding:22px 28px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+  @media (max-width:820px){
+    nav ul{display:none}
+    .about,.edu,.xtrain{grid-template-columns:1fr}
+    .kit{grid-template-columns:1fr 1fr}
+    .legs{grid-template-columns:1fr 1fr}
+    .live canvas{height:300px}
+    .live-f{grid-template-columns:1fr 1fr}
+    .paper-b{grid-template-columns:1fr}
+    .viz{border-right:none;border-bottom:1px solid var(--line)}
+    .viz canvas{height:260px}
+    footer{flex-direction:column;gap:6px;text-align:center}
+    .dawn{position:relative;right:auto;bottom:auto;width:auto;margin-top:22px}
+    .hero{flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:auto;padding-top:96px}
+  }
+  @media (prefers-reduced-motion:reduce){.live .rec::before{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#top">T.CASKEY<i>/</i>PHD</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#course">Course</a></li><li><a href="#creds">Credentials</a></li><li><a href="#xtrain">Cross-train</a></li><li><a href="#research">Research</a></li><li><a href="#kit">Kit</a></li><li><a href="#finish">Contact</a></li></ul>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="coords">MODEL // SIMULATE // LEAD // ENDURE // FIRST LIGHT</div>
+    <h1>Trevor Caskey<span>.</span></h1>
+    <p class="lede">I build models of complex systems, chase East Coast sunrises, and train for the long haul. <b>Plays them loud.</b> <em>Runs them long.</em></p>
+    <div class="chips"><span class="chip"><b>◆</b> Ph.D. Systems Eng.</span><span class="chip"><b>◇</b> Adjunct Instructor</span><span class="chip"><b>●</b> Ultra runner</span><span class="chip"><b>■</b> Hard rock &amp; reggae</span><span class="chip"><b>◒</b> Sunrise chaser</span></div>
+  </div>
+  <aside class="dawn" aria-label="Dawn patrol: next sunrise and swell controls">
+    <h4>DAWN PATROL <span>live</span></h4>
+    <details class="dctl"><summary>Sunrise &amp; surf</summary>
+    <div class="sr"><b>Rehoboth Beach, DE</b><span class="tm sr-de">--:--</span><span class="az-de"></span><small class="in-de"></small></div>
+    <div class="sr"><b>Kitty Hawk, NC · OBX</b><span class="tm sr-nc">--:--</span><span class="az-nc"></span><small class="in-nc"></small></div>
+    <label>Swell <input id="swH" type="range" min="1" max="8" step="1" value="3"><span id="swHv"></span></label>
+    <label>Period <input id="swT" type="range" min="6" max="14" step="1" value="9"><span id="swTv"></span></label>
+    <label>Wind <input id="swW" type="range" min="-1" max="1" step=".1" value="-.6"><span id="swWv"></span></label>
+    <div class="rd" id="swRead"></div>
+    </details>
+  </aside>
+</header>
+
+<section id="about">
+  <div class="eyebrow">01 — Pre-race briefing</div>
+  <h2>Long horizons.<br>Complex systems.</h2>
+  <div class="about">
+    <div>
+      <p>I love to develop and formulate models of complex systems — it's my passion. I enjoy the full pipeline of the analytic process: data collection, storage and manipulation, model development and execution, and visualizing results so decision-makers can see what the model sees.</p>
+      <p>Today I lead projects and engineering teams, and teach as adjunct faculty. Ultra running and modeling share a mindset: break a huge problem into segments, plan for uncertainty, and keep moving when the variance shows up. Hard rock keeps the cadence up.</p>
+      <div class="stats">
+        <div class="stat"><div class="n" data-c="19">0<small>yrs</small></div><div class="l">Modeling in the field</div></div>
+        <div class="stat"><div class="n" data-c="3">0</div><div class="l">Degrees · math → OR → SE</div></div>
+        <div class="stat"><div class="n" data-c="8">0<small>yrs</small></div><div class="l">Teaching · 4 universities</div></div>
+        <div class="stat"><div class="n">50<small>mi</small></div><div class="l">Longest run</div></div>
+      </div>
+    </div>
+    <div class="live">
+      <div class="live-h"><span class="rec">LIVE MODEL</span><span><span id="ordL">Circle-pit order</span> <b id="ord">0.00</b><span class="meter"><i id="ordm"></i></span></span></div>
+      <canvas id="mosh" aria-label="Live agent-based simulation of a mosh pit: active moshers in orange, passive crowd in green"></canvas>
+      <div class="live-f">
+        <label>Flocking <input id="mFlock" type="range" min="0" max="2" step="0.05" value="1"></label>
+        <label>Noise <input id="mNoise" type="range" min="0" max="3" step="0.05" value="0.5"></label>
+        <span style="display:flex;gap:6px;flex-wrap:wrap"><button id="mCircle" type="button">Circle pit</button><button id="mMosh" type="button">Mosh pit</button><button id="mSway" type="button">Reggae sway</button></span>
+      </div>
+      <div class="live-cap">Agent-based mosh pit · <i>● moshers</i> self-propel &amp; flock, <u>● crowd</u> just gets pushed. Flocking keeps the circle pit spinning; drop flocking or crank the noise and it breaks into a mosh pit. Switch to <b>Reggae sway</b> for the summer-set version: everyone rides one slow, shared rhythm instead of a pit. Click the crowd to recruit more moshers.<br>After Silverberg, Bierbaum, Sethna &amp; Cohen, <em>PRL</em> 2013 (<a href="https://mattbierbaum.github.io/moshpits.js/" rel="noopener">moshpits.js</a>).</div>
+    </div>
+  </div>
+</section>
+
+<section id="course">
+  <div class="eyebrow">02 — Course profile</div>
+  <h2>The career, as an elevation chart.</h2>
+  <div class="course">
+    <div class="course-head"><span>Start · 2007</span><span class="legend"><span><i></i>Industry</span><span><i class="t"></i>Teaching</span></span><span>Now</span></div>
+    <svg id="profile" viewBox="0 0 1000 260" role="img" aria-label="Career elevation profile from 2007 to present: industry track with five roles and a teaching track with four university roles"></svg>
+    <div class="legs" id="legs"></div>
+  </div>
+</section>
+
+<section id="creds">
+  <div class="eyebrow">03 — Race bibs</div>
+  <h2>Credentials.</h2>
+  <div class="edu" style="margin-top:0">
+    <div class="bib" style="--c1:#033C5A;--c2:#AA9868"><div class="band"><span class="mono" aria-hidden="true">GW</span><span class="sch">George Washington<br>University</span></div><div class="body"><div class="no">2018</div><h3>Ph.D. Systems Engineering</h3><p>George Washington University</p></div></div>
+    <div class="bib" style="--c1:#006633;--c2:#FFCC33"><div class="band"><span class="mono" aria-hidden="true">GMU</span><span class="sch">George Mason<br>University</span></div><div class="body"><div class="no">2011</div><h3>M.S. Operations Research</h3><p>George Mason University</p></div></div>
+    <div class="bib" style="--c1:#115740;--c2:#B9975B"><div class="band"><span class="mono" aria-hidden="true">W&amp;M</span><span class="sch">William &amp; Mary</span></div><div class="body"><div class="no">2007</div><h3>B.S. Applied Mathematics</h3><p>College of William &amp; Mary</p></div></div>
+  </div>
+</section>
+
+<section id="xtrain">
+  <div class="eyebrow">04 — Cross-training</div>
+  <h2>Off the model.</h2>
+  <div class="xtrain">
+    <div class="x"><div class="ic">▲ TRAIL</div><h3>Ultra running</h3><p>Long days on dirt. Pacing, fueling, and failure-mode analysis at mile 40 — a 50-miler is just a stochastic process with aid stations.</p>
+      <div class="log">
+        <div class="row"><span class="dist">?? mi</span><span class="race">races coming soon</span><span class="meta">city, st · [hh:mm:ss]</span></div>
+        <!--
+          <div class="row"><span class="dist">50 mi</span><span class="race">JFK 50 Mile</span><span class="meta">Boonsboro, MD · [time]</span></div>
+        <div class="row"><span class="dist">50 mi</span><span class="race">Bull Run Run 50</span><span class="meta">Clifton, VA · [time]</span></div>
+        <div class="row"><span class="dist">50 K</span><span class="race">Holiday Lake 50K++</span><span class="meta">Appomattox, VA · [time]</span></div>
+        <div class="row"><span class="dist">100 mi</span><span class="race">Grindstone 100</span><span class="meta">Swoope, VA · [time]</span></div>
+        -->
+      </div>
+    </div>
+    <div class="x"><div class="ic">● ON REPEAT</div><h3>Two sides</h3><p>Side A for long miles and model runs, distortion on. Side B for summer: warm reggae-rock, the beach, and first light.</p>
+      <div class="sides" role="tablist"><button class="pill on" data-side="a" role="tab">Side A · Hard rock</button><button class="pill" data-side="b" role="tab">Side B · Summer set</button></div>
+      <div class="log play" data-panel="a">
+        <div class="row"><span class="dist">A1</span><span class="race">songs coming soon</span><span class="meta">ROCK</span></div>
+        <!--
+          <div class="row"><span class="dist">A1</span><span class="race">Thunderstruck</span><span class="meta">AC/DC</span></div>
+        <div class="row"><span class="dist">A2</span><span class="race">Enter Sandman</span><span class="meta">Metallica</span></div>
+        <div class="row"><span class="dist">A3</span><span class="race">Welcome to the Jungle</span><span class="meta">Guns N' Roses</span></div>
+        <div class="row"><span class="dist">A4</span><span class="race">Everlong</span><span class="meta">Foo Fighters</span></div>
+        <div class="row"><span class="dist">A5</span><span class="race">Killing in the Name</span><span class="meta">Rage Against the Machine</span></div>
+        <div class="row"><span class="dist">A6</span><span class="race">Iron Man</span><span class="meta">Black Sabbath</span></div>
+        -->
+      </div>
+      <div class="log play" data-panel="b" hidden>
+        <div class="row"><span class="dist">B1</span><span class="race">songs coming soon</span><span class="meta">CHILL</span></div>
+        <!--
+          <div class="row"><span class="dist">B1</span><span class="race">Ashes</span><span class="meta">Pepper</span></div>
+        <div class="row"><span class="dist">B2</span><span class="race">True Love</span><span class="meta">SOJA</span></div>
+        <div class="row"><span class="dist">B3</span><span class="race">Stormtrooper</span><span class="meta">Pepper</span></div>
+        <div class="row"><span class="dist">B4</span><span class="race">Rest of My Life</span><span class="meta">SOJA</span></div>
+        <div class="row"><span class="dist">B5</span><span class="race">Safe and Sound</span><span class="meta">Rebelution</span></div>
+        <div class="row"><span class="dist">B6</span><span class="race">2 AM</span><span class="meta">Slightly Stoopid</span></div>
+        -->
+      </div>
+    </div>
+    <!--<div class="x"><div class="ic">◒ FIRST LIGHT</div><h3>East Coast sunrise</h3><p>On the Atlantic side the sun comes up out of the water. Coffee, boardwalk miles, and the first light of the day.</p>
+      <div class="log">
+        <div class="row"><span class="dist">DE</span><span class="race">Rehoboth Beach</span><span class="meta">next sunrise <b class="sr-de" style="color:var(--sun)">--</b></span></div>
+        <div class="row"><span class="dist">DE</span><span class="race">Cape Henlopen</span><span class="meta">dawn miles on the dunes</span></div>
+        <div class="row"><span class="dist">NC</span><span class="race">Kitty Hawk</span><span class="meta">next sunrise <b class="sr-nc" style="color:var(--sun)">--</b></span></div>
+        <div class="row"><span class="dist">NC</span><span class="race">Outer Banks</span><span class="meta">summer sets, salt air</span></div>
+      </div>
+    </div>-->
+  </div>
+</section>
+
+<section id="research">
+  <div class="eyebrow">05 — Field research</div>
+  <h2>Published models, playable.</h2>
+
+  <article class="paper" id="p-deter">
+    <div class="paper-h" role="button" tabindex="0" aria-expanded="true" aria-controls="p-deter-body">
+      <div><div class="ic">▲ Agent-based · game theory · belief learning</div><h3>Deter and protect: Hot Spot Patrol</h3></div>
+      <div class="cite">Caskey, Wasek &amp; Franz (2018). <em>Deter and protect: crime modeling with multi-agent learning.</em> Complex &amp; Intelligent Systems 4:155–169. <a href="https://doi.org/10.1007/s40747-017-0062-8" rel="noopener">doi:10.1007/s40747-017-0062-8</a> · open access</div>
+    </div>
+    <div class="paper-body" id="p-deter-body">
+    <div class="paper-b">
+      <div class="viz"><canvas id="dMap" aria-label="Five city blocks with offender, target and guardian agents. Click a block to send a 90-day directed patrol."></canvas><div class="tag">DAY <b id="dDay">0</b> · <span id="dState">click a block to send a patrol</span></div></div>
+      <div class="side">
+        <div class="key"><span><i style="background:#4fc3c0"></i>targets</span><span><i style="background:#ff7a59"></i>offenders</span><span><i style="background:#f6efe4;border-radius:2px"></i>guardians</span><span><i style="background:transparent;border:2px solid #ff7a59"></i>crime</span></div>
+        <div class="readout"><div><b id="dTot">0</b>crimes</div><div><b class="o" id="dDrop">—</b>patrolled block, during vs before</div></div>
+        <canvas id="dChart" aria-label="Share of crime by block before, during and after the patrol"></canvas>
+        <div class="ctl"><span class="lab">Patrol intensity (share of guardian time)</span>
+          <button class="pill" data-int=".25">25%</button><button class="pill on" data-int=".5">50%</button><button class="pill" data-int=".75">75%</button>
+          <button class="pill go" id="dReset" type="button">Reset</button></div>
+      </div>
+    </div>
+    <p class="take"><b>Routine activity theory:</b> crime needs a motivated offender and a target in the same place, with no capable guardian. Every agent here learns <em>where the others tend to be</em> (weighted fictitious play over 14 days) and picks a block by softmax. Send a patrol and crime falls in that block and spreads to its neighbours; when the patrol ends, the guardians' habits fade and crime drifts back, the "inverse displacement" the paper fit to Seattle, Austin and Minneapolis hot-spot data.
+      <small>Simplified browser re-implementation of the paper's Eqs. 4–12 (5 blocks, 50 targets, 10 offenders, 5 guardians, h = 14, α<sub>O</sub>=.5, α<sub>T</sub>=α<sub>G</sub>=1). Illustrative, not calibrated to case-study data.</small></p>
+      </div>
+  </article>
+
+  <article class="paper" id="p-tpb">
+    <div class="paper-h" role="button" tabindex="0" aria-expanded="false" aria-controls="p-tpb-body">
+      <div><div class="ic">● Agent-based · Theory of Planned Behavior</div><h3>Will the crowd show? Promoting a rock show</h3></div>
+      <div class="cite">Thompson, Caskey, Dingwall &amp; Henscheid (2017). <em>A Citizen-centric Government Services Ecosystem: An Agent-based Approach to the Theory of Planned Behavior.</em> Journal on Policy and Complex Systems 3(2):196–218. <a href="https://pscc-202208-backup.ipsonet.org/citizen-centric-government-services-ecosystem-an-agent-based-approach-to-the-theory-of-planned-behavior/" rel="noopener">Read at IPSO</a></div>
+    </div>
+    <div class="paper-body" id="p-tpb-body" hidden>
+    <div class="paper-b">
+      <div class="viz"><canvas id="tNet" aria-label="Social network of 150 fans coloured by intent to attend; ringed nodes bought tickets"></canvas><div class="tag">DAY <b id="tDay">0</b> · <span id="tState">ready</span></div></div>
+      <div class="side">
+        <div class="readout"><div><b class="o" id="tTix">0</b>tickets sold</div><div><b id="tBI">0.00</b>avg. intent, ads → show</div><div><b id="tPrev">—</b>last run</div></div>
+        <canvas id="tChart" aria-label="Average behavioral intent over time with campaign and headliner windows shaded"></canvas>
+        <div class="ctl"><span class="lab">Headliner posts about the show (relative to the 100-day ad campaign)</span>
+          <button class="pill" data-inf="none">None</button><button class="pill" data-inf="before">Before</button><button class="pill on" data-inf="during">During</button><button class="pill" data-inf="after">After</button><button class="pill" data-inf="span">Before → after</button></div>
+        <div class="ctl"><span class="lab">Campaign starts on day <b id="tC0v" style="color:var(--ink)">200</b></span><input id="tC0" type="range" min="50" max="300" step="10" value="200"><button class="pill go" id="tRun" type="button">Run campaign</button></div>
+      </div>
+    </div>
+    <p class="take"><b>Theory of Planned Behavior:</b> each fan's intent = perceived control × (a personal mix of <em>attitude</em> and <em>social norm</em>). Ads push attitude (and can backfire on fans who don't like the band), friends who warm up send referrals that move the social norm, and beliefs decay unless they're reinforced. Intent builds through the campaign and lingers after it; a headliner speaking out lifts it further, and <b>when</b> they post matters. In the paper, endorsing from before the campaign through to after it gave the biggest lift.
+      <small>Simplified browser re-implementation in the spirit of the paper (Rescorla–Wagner-style reinforcement with decay, referrals over a social network, influencer reaching 90% of agents, tickets on sale from the first announcement; failing to get one dents perceived control). Illustrative, not the published parameterisation.</small></p>
+      </div>
+  </article>
+</section>
+
+<section id="kit">
+  <div class="eyebrow">06 — Drop bag</div>
+  <h2>The kit.</h2>
+  <div class="kit">
+    <div class="item"><span class="glyph">◷</span><div class="cat">Watch</div><h3>Garmin Forerunner 970</h3><p>GPS, HR, and the data feed for every post-race model.</p><dl><dt>Feeds</dt><dd>GPS · HR</dd></dl></div>
+    <div class="item"><span class="glyph">▲</span><div class="cat">Shoes</div><h3>Saucony Ride 19</h3><p>Cushion and comfort for long miles.</p><h3 class="sub">Mount to Coast H1 &amp; Teva R2T</h3><p>Grip for the transition from road to technical trails.</p><dl><dt>Road</dt><dd>Ride 19</dd><dt>Road → trail</dt><dd>H1 · R2T</dd></dl></div>
+    <div class="item"><span class="glyph">≋</span><div class="cat">Socks</div><h3>Injinji Trail Midweight</h3><p>Toe socks. Blister prevention is a reliability problem.</p><dl><dt>Type</dt><dd>Toe socks</dd></dl></div>
+    <div class="item"><span class="glyph">⚡</span><div class="cat">Fuel</div><h3>Maurten + SiS + Scratch Labs</h3><p>Water, carbs, calories, sodium, and protein on a schedule — fueling is a control loop.</p><dl><dt>Inputs</dt><dd>H₂O · Carbs · kcal</dd><dt></dt><dd>Sodium · Protein</dd></dl></div>
+  </div>
+</section>
+
+<section id="finish" class="finish">
+  <div class="eyebrow">07 — Finish line</div>
+  <h2>Let's go the distance.</h2>
+  <div class="cta">
+    <a href="mailto:hello@trevorcaskey.com">Email me</a>
+    <a href="https://www.linkedin.com/in/trevor-caskey-ph-d-8945b37b/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+<footer><span>© <span id="y"></span> Trevor Caskey</span><span>Swell + sunrise + mosh pit simulated live · no framework</span></footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dpr=Math.min(devicePixelRatio||1,2);
+
+/* ---------- Hero: sunrise surf break — layered deep-water swell (linear wave theory) ---------- */
+(()=>{
+const cv=document.getElementById('sea'),g=cv.getContext('2d');let W,H,visible=true;
+function rs(){W=cv.width=cv.offsetWidth*dpr;H=cv.height=cv.offsetHeight*dpr}
+rs();addEventListener('resize',rs);
+const G=9.81,ROWS=64,zNear=7,zFar=2200,camH=3;
+const sw=document.getElementById('swH'),pe=document.getElementById('swT'),wi=document.getElementById('swW');
+const stars=Array.from({length:70},()=>({x:Math.random(),y:Math.random()*.42,a:.3+.7*Math.random()}));
+let comps=[],t=0,t0=performance.now();
+function build(){ // swell height (ft, crest-to-trough) → amplitude (m); deep-water dispersion ω² = gk
+  const Hs=+sw.value*.3048,T=+pe.value,w=+wi.value,A=Hs/2;
+  const wave=(a,T,deg,ph)=>{const om=2*Math.PI/T,k=om*om/G,r=deg*Math.PI/180;return{a,om,k,sx:Math.sin(r),cz:Math.cos(r),ph}};
+  comps=[wave(A,T,8,0),wave(A*.35,T*.78,-17,1.7)];
+  const chop=.04+.22*(w+1)/2;                               // onshore wind = more chop
+  for(let i=0;i<4;i++)comps.push(wave(chop/(1+i*.4),2.2+i*.6,(Math.random()-.5)*80,Math.random()*6.3));
+  const L=G*T*T/(2*Math.PI),c=G*T/(2*Math.PI);
+  document.getElementById('swHv').textContent=sw.value+' ft';document.getElementById('swTv').textContent=T+' s';
+  document.getElementById('swWv').textContent=w<-.33?'offshore':w>.33?'onshore':'light';
+  document.getElementById('swRead').textContent=`λ ${L.toFixed(0)} m · c ${c.toFixed(1)} m/s (${(c*2.237).toFixed(0)} mph)`;
+}
+[sw,pe,wi].forEach(e=>e.addEventListener('input',build));build();
+function hgt(X,Z){let h=0;for(const c of comps)h+=c.a*Math.cos(c.k*(c.sx*X+c.cz*Z)+c.om*t+c.ph);return h}
+function draw(){
+  const hy=H*.5,el=reduce?1:Math.min(1,(performance.now()-t0)/14000),rise=1-Math.pow(1-el,3);
+  const sunX=W*.72,R=Math.min(W,H)*.075,sunY=hy+R*1.1-rise*R*2.6;
+  // sky
+  let gr=g.createLinearGradient(0,0,0,hy);
+  gr.addColorStop(0,'#0b1424');gr.addColorStop(.42,'#1c2452');gr.addColorStop(.72,'#6b3768');gr.addColorStop(.9,'#d9605e');gr.addColorStop(1,'#ffb36b');
+  g.fillStyle=gr;g.fillRect(0,0,W,hy);
+  stars.forEach(s=>{g.fillStyle=`rgba(246,239,228,${s.a*(1-rise)*.8})`;g.fillRect(s.x*W,s.y*H,1.4*dpr,1.4*dpr)});
+  const glow=g.createRadialGradient(sunX,sunY,R*.4,sunX,sunY,R*6);
+  glow.addColorStop(0,`rgba(255,200,87,${.55*rise+.15})`);glow.addColorStop(1,'rgba(255,122,89,0)');
+  g.fillStyle=glow;g.fillRect(0,0,W,hy);
+  g.save();g.beginPath();g.rect(0,0,W,hy);g.clip();g.fillStyle='#ffc857';g.beginPath();g.arc(sunX,sunY,R,0,7);g.fill();g.restore();
+  // water
+  gr=g.createLinearGradient(0,hy,0,H);gr.addColorStop(0,'#4a2f55');gr.addColorStop(.25,'#16224a');gr.addColorStop(1,'#07101f');
+  g.fillStyle=gr;g.fillRect(0,hy,W,H-hy);
+  g.save();g.translate(sunX,hy);g.scale(1,5);const col=g.createRadialGradient(0,0,0,0,0,R*2.2);   // soft sun path on the water
+  col.addColorStop(0,`rgba(255,200,87,${.4*rise})`);col.addColorStop(1,'rgba(255,200,87,0)');g.fillStyle=col;g.fillRect(-R*2.4,0,R*4.8,(H-hy)/5);g.restore();
+  // swell lines, far → near
+  const f=(H-hy)*zNear/camH,step=7*dpr,Atot=comps.reduce((a,c)=>a+c.a,0);
+  for(let r=ROWS-1;r>=0;r--){
+    const z=zNear*Math.pow(zFar/zNear,r/(ROWS-1)),yb=hy+f*camH/z,near=1-r/(ROWS-1),sc=f/z;
+    const c0=[255,170,110],c1=[79,195,192],cc=c0.map((v,i)=>Math.round(v+(c1[i]-v)*Math.pow(near,.7)));
+    g.strokeStyle=`rgba(${cc},${.18+.55*near})`;g.lineWidth=(.6+1.4*near)*dpr;g.beginPath();
+    const glints=[];
+    for(let sx=0;sx<=W+step;sx+=step){const X=(sx-W/2)/sc,h=hgt(X,z),y=yb-h*sc;sx?g.lineTo(sx,y):g.moveTo(sx,y);
+      if(h>.35*Atot&&Math.random()<.55&&Math.abs(sx-sunX)<R*(1.2+near*2.5)*(.6+.4*Math.random()))glints.push([sx,y]);
+      if(z<45&&h>.8*Atot)glints.push([sx,y,1])}
+    g.stroke();
+    glints.forEach(([gx,gy,foam])=>{g.fillStyle=foam?`rgba(246,239,228,${.5*near})`:`rgba(255,200,87,${.25+.6*rise*(1-near*.5)})`;g.fillRect(gx-2*dpr,gy-dpr,(foam?3:5)*dpr,1.6*dpr)});
+  }
+  t+=1/60;
+}
+function loop(){if(visible&&!reduce)draw();requestAnimationFrame(loop)}
+draw();loop();
+new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(cv);
+if(reduce)[sw,pe,wi].forEach(e=>e.addEventListener('input',draw));
+})();
+
+/* ---------- Dawn patrol: next sunrise via NOAA solar equations ---------- */
+(()=>{
+const spots=[{id:'de',lat:38.7209,lon:-75.0760},{id:'nc',lat:36.0646,lon:-75.7057}],r=Math.PI/180;
+function sunrise(y,m,d,lat,lon){
+  const N=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),gm=2*Math.PI/365*(N-1);
+  const eq=229.18*(.000075+.001868*Math.cos(gm)-.032077*Math.sin(gm)-.014615*Math.cos(2*gm)-.040849*Math.sin(2*gm));           // equation of time (min)
+  const de=.006918-.399912*Math.cos(gm)+.070257*Math.sin(gm)-.006758*Math.cos(2*gm)+.000907*Math.sin(2*gm)-.002697*Math.cos(3*gm)+.00148*Math.sin(3*gm); // declination
+  const z=90.833*r,ha=Math.acos(Math.cos(z)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))/r;                     // hour angle at sunrise
+  const az=Math.acos((Math.sin(de)-Math.sin(lat*r)*Math.cos(z))/(Math.cos(lat*r)*Math.sin(z)))/r;
+  return{t:new Date(Date.UTC(y,m-1,d)+(720-4*(lon+ha)-eq)*6e4),az}}
+const etDate=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(d).split('-').map(Number);
+const fmt=d=>d.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+function next(s){const now=new Date();let [y,m,d]=etDate(now);let res=sunrise(y,m,d,s.lat,s.lon);
+  if(res.t<now){[y,m,d]=etDate(new Date(now.getTime()+864e5));res=sunrise(y,m,d,s.lat,s.lon)}return res}
+function tick(){const now=new Date();
+  spots.forEach(s=>{const n=next(s),mins=Math.round((n.t-now)/6e4),hh=Math.floor(mins/60),mm=mins%60;
+    document.querySelectorAll('.sr-'+s.id).forEach(e=>e.textContent=fmt(n.t));
+    document.querySelectorAll('.az-'+s.id).forEach(e=>e.textContent=`↗ ${n.az.toFixed(0)}°`);
+    document.querySelectorAll('.in-'+s.id).forEach(e=>e.textContent=hh?`in ${hh}h ${mm}m`:`in ${mm}m`)})}
+tick();setInterval(tick,30000);
+})();
+
+/* ---------- Live model: agent-based mosh pit (soft disks + self-propulsion + flocking + noise) ---------- */
+(()=>{
+const c=document.getElementById('mosh'),x=c.getContext('2d');
+const N=matchMedia('(max-width:820px)').matches?260:400,r0=1,phi=.9,C=.15; // C: crowd pushes moshers back toward the pit
+const eps=25,mu=1,v0=1,dt=.08;
+let Lx,Ly,A=[],cw,ch,running=true,mode='pit',tt=0;
+const fl=document.getElementById('mFlock'),nz=document.getElementById('mNoise');
+function size(){cw=c.width=c.offsetWidth*dpr;ch=c.height=c.offsetHeight*dpr}
+function init(circle=true){
+  size();const area=N*Math.PI*r0*r0/phi,asp=cw/ch;Lx=Math.sqrt(area*asp);Ly=area/Lx;
+  const R=Math.sqrt(.18*Lx*Ly/Math.PI);A=[];
+  for(let i=0;i<N;i++){const px=Math.random()*Lx,py=Math.random()*Ly,
+    ux=px-Lx/2,uy=py-Ly/2,ur=Math.hypot(ux,uy)||1,act=ur<R;
+    A.push({x:px,y:py,vx:act?(circle?-uy/ur:Math.random()-.5):0,vy:act?(circle?ux/ur:Math.random()-.5):0,fx:0,fy:0,a:act})}
+}
+function step(){
+  const F=+fl.value,E=+nz.value,n=A.length,sway=mode==='sway',V0=sway?.25:v0;tt+=dt;
+  for(const p of A){p.fx=0;p.fy=0;p.sx=0;p.sy=0}
+  for(let i=0;i<n;i++){const p=A[i];
+    for(let j=i+1;j<n;j++){const q=A[j];
+      const dx=p.x-q.x,dy=p.y-q.y,d2=dx*dx+dy*dy;
+      if(d2>16*r0*r0)continue;
+      const d=Math.sqrt(d2)||1e-6;
+      if(d<2*r0){const m=eps*Math.pow(1-d/(2*r0),1.5)/d;p.fx+=m*dx;p.fy+=m*dy;q.fx-=m*dx;q.fy-=m*dy}
+      if(p.a&&q.a){p.sx+=q.vx;p.sy+=q.vy;q.sx+=p.vx;q.sy+=p.vy}   // flocking sum within 4 r0
+    }}
+  let gx=0,gy=0,gk=0;for(const p of A)if(p.a){gx+=p.x;gy+=p.y;gk++}gx/=gk||1;gy/=gk||1;
+  for(const p of A){
+    if(p.a){p.fx-=C*(p.x-gx);p.fy-=C*(p.y-gy)}            // crowd pressure keeps the pit together
+    // soft walls (the venue)
+    if(p.x<r0)p.fx+=eps*Math.pow(1-p.x/r0,1.5);if(p.x>Lx-r0)p.fx-=eps*Math.pow(1-(Lx-p.x)/r0,1.5);
+    if(p.y<r0)p.fy+=eps*Math.pow(1-p.y/r0,1.5);if(p.y>Ly-r0)p.fy-=eps*Math.pow(1-(Ly-p.y)/r0,1.5);
+    if(sway){p.fx+=.9*Math.sin(.42*tt+.1*p.x);p.fy+=.25*Math.sin(.84*tt+.1*p.x)}   // one shared, slow groove (~1.6 s sway)
+    const v=Math.hypot(p.vx,p.vy)||1e-6;
+    if(p.a){
+      p.fx+=mu*(V0-v)*p.vx/v;p.fy+=mu*(V0-v)*p.vy/v;                    // self-propulsion
+      p.sx+=p.vx;p.sy+=p.vy;const sn=Math.hypot(p.sx,p.sy)||1e-6;
+      p.fx+=F*p.sx/sn;p.fy+=F*p.sy/sn;                                   // flocking
+      p.fx+=E*(Math.random()*2-1)*1.7;p.fy+=E*(Math.random()*2-1)*1.7;  // noise
+    }else{p.fx-=mu*p.vx;p.fy-=mu*p.vy}                                   // damping for the crowd
+    p.vx+=p.fx*dt;p.vy+=p.fy*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    p.x=Math.min(Lx,Math.max(0,p.x));p.y=Math.min(Ly,Math.max(0,p.y));
+  }
+}
+function order(){ // normalized angular momentum of moshers about their centroid
+  if(mode==='sway'){let sx=0,sa=0;for(const p of A){sx+=p.vx;sa+=Math.hypot(p.vx,p.vy)}return sa?Math.abs(sx)/sa:0} // sway sync
+  let cx=0,cy=0,k=0;for(const p of A)if(p.a){cx+=p.x;cy+=p.y;k++}
+  if(!k)return 0;cx/=k;cy/=k;let L=0,S=0;
+  for(const p of A)if(p.a){const rx=p.x-cx,ry=p.y-cy;L+=rx*p.vy-ry*p.vx;S+=Math.hypot(rx,ry)*Math.hypot(p.vx,p.vy)}
+  return S?Math.abs(L)/S:0;
+}
+let ordS=0,frame=0;
+function draw(){
+  const s=cw/Lx;x.clearRect(0,0,cw,ch);
+  for(const p of A){
+    x.beginPath();x.arc(p.x*s,p.y*s,r0*s*.92,0,7);
+    if(p.a){const sp=Math.min(1,Math.hypot(p.vx,p.vy)/1.6);x.fillStyle=`rgba(255,${Math.round(150-50*sp)},${Math.round(110-40*sp)},${.75+.25*sp})`;x.fill()}
+    else{x.fillStyle='rgba(79,195,192,.22)';x.fill();x.strokeStyle='rgba(79,195,192,.45)';x.lineWidth=dpr;x.stroke()}
+  }
+  ordS=ordS*.95+order()*.05;
+  if(frame++%6===0){document.getElementById('ord').textContent=ordS.toFixed(2);document.getElementById('ordm').style.width=(ordS*100).toFixed(0)+'%'}
+}
+function loop(){if(running){step();step();draw()}requestAnimationFrame(loop)}
+init();
+if(reduce){for(let i=0;i<600;i++)step();draw()}else loop();
+new IntersectionObserver(e=>{running=e[0].isIntersecting}).observe(c);
+const preset=(circle,f,n,m='pit')=>{mode=m;document.getElementById('ordL').textContent=m==='sway'?'Sway sync':'Circle-pit order';fl.value=f;nz.value=n;init(circle);ordS=circle?1:0;if(reduce){for(let i=0;i<600;i++)step();draw()}};
+document.getElementById('mCircle').onclick=()=>preset(true,1,.5);
+document.getElementById('mMosh').onclick=()=>preset(false,0,1.2);
+document.getElementById('mSway').onclick=()=>preset(false,.2,.15,'sway');
+c.addEventListener('click',e=>{const b=c.getBoundingClientRect(),s=Lx/b.width,px=(e.clientX-b.left)*s,py=(e.clientY-b.top)*s;
+  for(const p of A)if(Math.hypot(p.x-px,p.y-py)<4*r0&&!p.a){p.a=true;p.vx=Math.random()-.5;p.vy=Math.random()-.5}
+  if(reduce){for(let i=0;i<300;i++)step();draw()}});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const ox=Lx;size();const s=Math.sqrt((cw/ch)/(Lx/Ly));
+  /* keep agents, stretch box to new aspect */ const nLx=Lx*s,nLy=Ly/s;for(const p of A){p.x*=nLx/Lx;p.y*=nLy/Ly}Lx=nLx;Ly=nLy;if(reduce)draw()},150)});
+})();
+
+/* ---------- Research 1: Deter & Protect — belief-learning hot spot patrol ---------- */
+(()=>{
+const map=document.getElementById('dMap'),mx=map.getContext('2d'),ch=document.getElementById('dChart'),cx=ch.getContext('2d');
+const K=5,nO=10,nT=50,nG=5,h=14,phi=(h-1)/h,aO=.5,aT=1,aG=1,bThr=.5,PAT=90,names=['A','B','C','D','E'];
+const ORG='#ff7a59',MOSS='#4fc3c0',INK='#f6efe4',DIM='#93a0b8',LINE='#22314d';
+let BO,BT,BG,O,Tg,Gd,day,log,patrol,intensity=.5,flashes,frame=0,visible=false;
+let W,H,CW,CH;
+function fit(){W=map.width=map.offsetWidth*dpr;H=map.height=map.offsetHeight*dpr;CW=ch.width=ch.offsetWidth*dpr;CH=ch.height=ch.offsetHeight*dpr}
+const rnd=()=>.1+.8*Math.random();
+const mk=extra=>({m:Math.random()*K|0,u:rnd(),v:rnd(),x:null,y:null,...extra});
+function reset(){
+  BO=Array(K).fill(1/K);BT=Array(K).fill(1/K);BG=Array(K).fill(1/K);
+  O=Array.from({length:nO},()=>mk({mu:.5,ns:0,nf:0}));
+  Tg=Array.from({length:nT},()=>mk({d:Math.random(),g:Math.random()}));
+  Gd=Array.from({length:nG},()=>mk({}));
+  day=0;log=[];patrol=null;flashes=[];
+  if(reduce){for(let i=0;i<90;i++)stepDay()}
+}
+function soft(U){const e=U.map(u=>Math.exp(u)),s=e.reduce((a,b)=>a+b);let r=Math.random()*s;for(let i=0;i<K;i++){r-=e[i];if(r<=0)return i}return K-1} // Eq. 12
+function go(a,m){if(a.m!==m){a.m=m;a.u=rnd();a.v=rnd()}else{a.u=Math.min(.92,Math.max(.08,a.u+(Math.random()-.5)*.12));a.v=Math.min(.92,Math.max(.08,a.v+(Math.random()-.5)*.12))}}
+function inPatrol(d){return patrol&&d>=patrol.start&&d<patrol.start+PAT}
+function stepDay(){
+  const UO=[],UT=[],UG=[];
+  for(let m=0;m<K;m++){UO[m]=aO*BT[m]+(1-aO)*(1-BG[m]);UT[m]=aT*(1-BO[m])+(1-aT)*BG[m];UG[m]=aG*BO[m]+(1-aG)*BT[m]} // Eqs. 7–9
+  O.forEach(o=>go(o,soft(UO)));Tg.forEach(t=>go(t,soft(UT)));
+  const pat=inPatrol(day);Gd.forEach(g=>go(g,pat&&Math.random()<patrol.int?patrol.m:soft(UG)));
+  const NO=Array(K).fill(0),NT=Array(K).fill(0),NG=Array(K).fill(0),D=Array(K).fill(0),G=Array(K).fill(0),C=Array(K).fill(0);
+  O.forEach(o=>NO[o.m]++);Tg.forEach(t=>{NT[t.m]++;D[t.m]+=t.d;G[t.m]+=t.g});Gd.forEach(g=>NG[g.m]++);
+  O.forEach(o=>{const m=o.m;if(NG[m]>0)return;                 // capable guardian present → no crime
+    const L=o.mu*D[m]/(1+G[m]);                                    // Eq. 10
+    if(L>Math.random()){if(L>bThr){C[m]++;o.ns++;flashes.push({o,life:1})}else o.nf++;
+      o.mu=1/(1+Math.exp(-(o.ns-o.nf)))}});                        // Eq. 11
+  for(let m=0;m<K;m++){BO[m]=phi*BO[m]+(1-phi)*NO[m]/nO;BT[m]=phi*BT[m]+(1-phi)*NT[m]/nT;BG[m]=phi*BG[m]+(1-phi)*NG[m]/nG} // Eqs. 4–6
+  log.push(C);day++;
+}
+function tiles(){const pad=12*dpr,gap=8*dpr,top=34*dpr,bot=12*dpr,tw=(W-2*pad-gap*(K-1))/K,th=H-top-bot;
+  return names.map((_,m)=>({x:pad+m*(tw+gap),y:top,w:tw,h:th}))}
+function periods(){
+  if(!patrol){const a=Math.max(0,day-90);return[{lab:'Last 90 days',a,b:day}]}
+  const s=patrol.start;const P=[{lab:'Before',a:Math.max(0,s-90),b:s},{lab:'During',a:s,b:Math.min(day,s+PAT)}];
+  if(day>s+PAT)P.push({lab:'After',a:s+PAT,b:Math.min(day,s+PAT+90)});return P}
+function shares(p){const c=Array(K).fill(0);for(let d=p.a;d<p.b;d++)log[d].forEach((v,m)=>c[m]+=v);const t=c.reduce((a,b)=>a+b,0);return{c,t,s:c.map(v=>t?v/t:0)}}
+function drawMap(){
+  mx.clearRect(0,0,W,H);const T=tiles();
+  T.forEach((r,m)=>{
+    const pat=patrol&&patrol.m===m&&inPatrol(day);
+    mx.fillStyle=pat?'rgba(255,122,89,.08)':'#111d33';mx.fillRect(r.x,r.y,r.w,r.h);
+    mx.strokeStyle=pat?ORG:LINE;mx.lineWidth=(pat?2:1)*dpr;mx.setLineDash(pat?[6*dpr,4*dpr]:[]);mx.strokeRect(r.x,r.y,r.w,r.h);mx.setLineDash([]);
+    mx.fillStyle=pat?ORG:DIM;mx.font=`${10*dpr}px Space Mono, monospace`;mx.fillText('BLOCK '+names[m],r.x+6*dpr,r.y+14*dpr);
+    if(pat){mx.fillText('PATROL',r.x+6*dpr,r.y+r.h-8*dpr)}
+  });
+  const place=(a,size,col,sq)=>{const r=T[a.m],tx=r.x+a.u*r.w,ty=r.y+a.v*r.h;
+    if(a.x===null||reduce){a.x=tx;a.y=ty}else{a.x+=(tx-a.x)*.18;a.y+=(ty-a.y)*.18}
+    mx.fillStyle=col;if(sq){mx.fillRect(a.x-size,a.y-size,size*2,size*2)}else{mx.beginPath();mx.arc(a.x,a.y,size,0,7);mx.fill()}};
+  Tg.forEach(t=>place(t,2.6*dpr,'rgba(79,195,192,.85)'));
+  O.forEach(o=>place(o,3.4*dpr,ORG));
+  Gd.forEach(g=>place(g,3.6*dpr,INK,true));
+  flashes=flashes.filter(f=>f.life>0);
+  flashes.forEach(f=>{mx.strokeStyle=`rgba(255,122,89,${f.life})`;mx.lineWidth=2*dpr;mx.beginPath();mx.arc(f.o.x,f.o.y,(1-f.life)*22*dpr+4*dpr,0,7);mx.stroke();f.life-=reduce?1:.035});
+}
+function drawChart(){
+  cx.clearRect(0,0,CW,CH);const P=periods(),padL=34*dpr,padB=34*dpr,padT=10*dpr,padR=10*dpr,gw=(CW-padL-padR)/3,ph=CH-padB-padT;
+  let ymax=.4;P.forEach(p=>shares(p).s.forEach(v=>ymax=Math.max(ymax,v)));ymax=Math.ceil(ymax*10)/10;
+  cx.font=`${10*dpr}px Space Mono, monospace`;cx.textAlign='right';
+  for(let i=0;i<=2;i++){const v=ymax*i/2,y=padT+ph*(1-i/2);cx.strokeStyle=LINE;cx.lineWidth=1*dpr;cx.beginPath();cx.moveTo(padL,y);cx.lineTo(CW-padR,y);cx.stroke();cx.fillStyle=DIM;cx.fillText(Math.round(v*100)+'%',padL-5*dpr,y+3*dpr)}
+  cx.textAlign='center';
+  P.forEach((p,gi)=>{const {s,t}=shares(p),x0=padL+gi*gw,bw=gw/(K+1.5);
+    s.forEach((v,m)=>{const bh=ph*v/ymax,x=x0+bw*(m+.75);const hot=patrol&&patrol.m===m;
+      cx.fillStyle=hot?ORG:'rgba(79,195,192,.7)';cx.fillRect(x,padT+ph-bh,bw*.8,bh);
+      cx.fillStyle=hot?ORG:DIM;cx.fillText(names[m],x+bw*.4,padT+ph+12*dpr)});
+    cx.fillStyle=INK;cx.fillText(p.lab,x0+gw/2,padT+ph+26*dpr)});
+  cx.textAlign='left';
+  // readouts
+  document.getElementById('dDay').textContent=day;
+  document.getElementById('dTot').textContent=log.reduce((a,c)=>a+c.reduce((x,y)=>x+y,0),0);
+  if(patrol&&day>patrol.start+5){const b=shares(P[0]).s[patrol.m],d=shares(P[1]).s[patrol.m];document.getElementById('dDrop').textContent=Math.round(b*100)+'% → '+Math.round(d*100)+'%'}
+  else document.getElementById('dDrop').textContent='—';
+  const st=document.getElementById('dState');
+  if(!patrol)st.textContent='click a block to send a patrol';
+  else if(inPatrol(day))st.textContent=`patrol in block ${names[patrol.m]} · ${patrol.start+PAT-day} days left`;
+  else if(day<patrol.start+PAT+90)st.textContent='patrol over · watch crime drift back';
+  else st.textContent='click a block to send another patrol';
+}
+map.addEventListener('click',e=>{
+  if(inPatrol(day))return;
+  const b=map.getBoundingClientRect(),x=(e.clientX-b.left)*dpr,y=(e.clientY-b.top)*dpr;
+  const m=tiles().findIndex(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h);if(m<0)return;
+  if(day<30){for(let i=0;i<30;i++)stepDay()}             // make sure there is a "before" baseline
+  patrol={m,start:day,int:intensity};
+  if(reduce){for(let i=0;i<PAT+90;i++)stepDay();drawMap();drawChart()}
+});
+document.querySelectorAll('#p-deter [data-int]').forEach(b=>b.addEventListener('click',()=>{
+  intensity=+b.dataset.int;document.querySelectorAll('#p-deter [data-int]').forEach(x=>x.classList.toggle('on',x===b))}));
+document.getElementById('dReset').addEventListener('click',()=>{reset();drawMap();drawChart()});
+function loop(){if(visible&&!reduce){if(++frame%6===0){stepDay();drawChart()}drawMap()}requestAnimationFrame(loop)}
+fit();reset();drawMap();drawChart();
+new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(document.getElementById('p-deter-body'));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{fit();drawMap();drawChart()},150)});
+loop();
+})();
+
+/* ---------- Research 2: CCGSEM — Theory of Planned Behavior, as a rock-show promo ---------- */
+(()=>{
+const net=document.getElementById('tNet'),nx=net.getContext('2d'),ch=document.getElementById('tChart'),cx=ch.getContext('2d');
+const N=150,T=450,DS=.985,DI=.96,RS=.35,THR=.4;
+const ORG='#ff7a59',MOSS='#4fc3c0',INK='#f6efe4',DIM='#93a0b8',LINE='#22314d';
+let W,H,CW,CH,P,nb,A,t=0,series=[],prev=null,prevTix=null,prevMean=null,running=false,started=false,visible=false,inf='during',c0=200,sold=0;
+function fit(){W=net.width=net.offsetWidth*dpr;H=net.height=net.offsetHeight*dpr;CW=ch.width=ch.offsetWidth*dpr;CH=ch.height=ch.offsetHeight*dpr}
+function build(){ // sunflower layout + 5 nearest neighbours + a few long-range ties
+  P=[];for(let i=0;i<N;i++){const r=Math.sqrt((i+.5)/N),a=i*2.39996;P.push({x:Math.cos(a)*r,y:Math.sin(a)*r})}
+  nb=P.map((p,i)=>P.map((q,j)=>[j,(p.x-q.x)**2+(p.y-q.y)**2]).filter(v=>v[0]!==i).sort((a,b)=>a[1]-b[1]).slice(0,5).map(v=>v[0]));
+  for(let i=0;i<N;i++)if(Math.random()<.15){const j=Math.random()*N|0;if(j!==i&&!nb[i].includes(j)){nb[i].push(j);nb[j].push(i)}}
+}
+function windows(){const c1=c0+100;const i={none:null,before:[c0-100,c0],during:[c0,c1],after:[c1,c1+100],span:[c0-100,c1+100]}[inf];
+  return{c0,c1,i,box:[Math.min(c0,i?i[0]:c0),T]}}  // tickets on sale from the first announcement
+function init(){
+  A=[];for(let i=0;i<N;i++){const fan=Math.random()<.72;
+    A.push({e:fan?.1+.9*Math.random():-.1-.9*Math.random(),   // evaluation of the outcome: most like the band, some don't
+      k:.4+1.1*Math.random(),                                 // mindset: how much reinforcement it takes
+      xb:Math.random()*1.5,pbc:.4+.6*Math.random(),w:Math.random(),
+      s:new Map(),m:new Map(),inf:Math.random()<.9,sinf:0,msg:Math.random()<.6,bought:false,ab:0,bi:0})}
+  for(let i=0;i<N;i++){for(const j of nb[i])A[i].m.set(j,-.2+1.2*Math.random());A[i].ab=(1-Math.exp(-A[i].k*A[i].xb))*A[i].e}
+  t=0;series=[];sold=0;
+}
+function step(){
+  const w=windows(),camp=t>=w.c0&&t<w.c1,infl=w.i&&t>=w.i[0]&&t<w.i[1],open=t>=w.box[0]&&t<w.box[1],sends=[];
+  for(let i=0;i<N;i++){const a=A[i];
+    a.xb*=Math.exp(-.012/a.k);for(const [r,v] of a.s)a.s.set(r,v*DS);a.sinf*=DI;          // salience decays
+    if(camp&&a.msg&&Math.random()<.15)a.xb+=.5;                                             // ad lands (Poisson-ish)
+    if(infl&&a.inf&&Math.random()<.15)a.sinf+=.5;                                           // headliner post lands
+    const ab=(1-Math.exp(-a.k*a.xb))*a.e,d=ab-a.ab;a.ab=ab;                                // attitude = belief × evaluation
+    if(d>.002&&ab>0)sends.push([i,ab]);                                                     // warming up → tell friends
+    for(const [r,mm] of a.m)a.m.set(r,Math.max(-1,Math.min(1,mm+.5*d)));                    // motivation to comply tracks attitude change
+  }
+  for(const [i,ab] of sends)for(const j of nb[i]){const s=A[j].s;s.set(i,(s.get(i)||0)+ab*RS)}
+  let sum=0;
+  for(const a of A){let sn=0;for(const [r,v] of a.s)sn+=v*(a.m.get(r)??.5);sn=Math.tanh(sn+a.sinf);
+    a.bi=a.pbc*(a.w*a.ab+(1-a.w)*sn);sum+=a.bi;                                             // BI = PBC·(w·AB + (1−w)·SN)
+    if(!a.bought&&a.bi>THR){if(open&&Math.random()<.9){a.bought=true;sold++;a.pbc=Math.min(1,a.pbc+.1)}else a.pbc=Math.max(0,a.pbc-.05)}}
+  series.push(sum/N);t++;
+}
+const lerpC=(a,b,f)=>a.map((v,i)=>Math.round(v+(b[i]-v)*f));
+function drawNet(){
+  nx.clearRect(0,0,W,H);const R=Math.min(W,H)*.4,cxp=W*.46,cyp=H*.54,S=p=>[cxp+p.x*R,cyp+p.y*R];
+  nx.strokeStyle='rgba(34,49,77,.9)';nx.lineWidth=1*dpr;nx.beginPath();
+  for(let i=0;i<N;i++)for(const j of nb[i])if(j>i){const a=S(P[i]),b=S(P[j]);nx.moveTo(a[0],a[1]);nx.lineTo(b[0],b[1])}nx.stroke();
+  const w=windows(),infl=w.i&&t>=w.i[0]&&t<w.i[1],hx=W-34*dpr,hy=34*dpr;
+  if(infl){nx.strokeStyle='rgba(255,122,89,.07)';nx.beginPath();for(let i=0;i<N;i+=3)if(A[i].inf){const a=S(P[i]);nx.moveTo(hx,hy);nx.lineTo(a[0],a[1])}nx.stroke()}
+  for(let i=0;i<N;i++){const a=A[i],[x,y]=S(P[i]);
+    const col=a.bi<=0?[70,84,110]:lerpC([79,195,192],[255,122,89],Math.min(1,a.bi/.6));
+    nx.fillStyle=`rgb(${col})`;nx.beginPath();nx.arc(x,y,3.6*dpr,0,7);nx.fill();
+    if(a.bought){nx.strokeStyle=INK;nx.lineWidth=1.3*dpr;nx.beginPath();nx.arc(x,y,6*dpr,0,7);nx.stroke()}}
+  nx.font=`${18*dpr}px sans-serif`;nx.textAlign='center';nx.fillStyle=infl?ORG:'#3a4766';nx.fillText('★',hx,hy+6*dpr);
+  nx.font=`${9*dpr}px Space Mono, monospace`;nx.fillText('HEADLINER',hx,hy+20*dpr);nx.textAlign='left';
+}
+function drawChart(){
+  cx.clearRect(0,0,CW,CH);const padL=34*dpr,padB=20*dpr,padT=16*dpr,padR=10*dpr,pw=CW-padL-padR,ph=CH-padB-padT,y0=-.1,y1=.6;
+  const X=d=>padL+pw*d/T,Y=v=>padT+ph*(1-(v-y0)/(y1-y0));const w=windows();
+  cx.fillStyle='rgba(79,195,192,.12)';cx.fillRect(X(w.c0),padT,X(w.c1)-X(w.c0),ph);
+  if(w.i){const a=Math.max(0,w.i[0]),b=Math.min(T,w.i[1]);cx.fillStyle='rgba(255,122,89,.10)';cx.fillRect(X(a),padT,X(b)-X(a),ph);cx.fillStyle=ORG;cx.fillRect(X(a),padT-5*dpr,X(b)-X(a),3*dpr)}
+  cx.font=`${9.5*dpr}px Space Mono, monospace`;cx.fillStyle=MOSS;cx.fillText('ADS',X(w.c0)+4*dpr,padT+11*dpr);
+  if(w.i){cx.fillStyle=ORG;cx.fillText('★',Math.max(X(0),X(w.i[0]))+4*dpr,padT+24*dpr)}
+  cx.fillStyle=DIM;cx.textAlign='right';
+  [0,.2,.4].forEach(v=>{cx.strokeStyle=LINE;cx.lineWidth=1*dpr;cx.beginPath();cx.moveTo(padL,Y(v));cx.lineTo(CW-padR,Y(v));cx.stroke();cx.fillText(v.toFixed(1),padL-5*dpr,Y(v)+3*dpr)});
+  cx.textAlign='center';[0,100,200,300,400].forEach(d=>cx.fillText(d,X(d),CH-5*dpr));cx.textAlign='left';
+  const line=(arr,col,lw)=>{if(!arr||!arr.length)return;cx.strokeStyle=col;cx.lineWidth=lw*dpr;cx.lineJoin='round';cx.beginPath();arr.forEach((v,i)=>i?cx.lineTo(X(i),Y(v)):cx.moveTo(X(i),Y(v)));cx.stroke()};
+  line(prev,'rgba(233,229,216,.28)',1.5);line(series,ORG,2.2);
+  document.getElementById('tDay').textContent=t;document.getElementById('tTix').textContent=sold;
+  document.getElementById('tBI').textContent=meanBI().toFixed(2);
+  document.getElementById('tPrev').textContent=prevMean===null?'—':prevMean.toFixed(2)+' · '+prevTix+' tix';
+  const camp=t>=w.c0&&t<w.c1,infl=w.i&&t>=w.i[0]&&t<w.i[1];
+  document.getElementById('tState').textContent=!running&&t>=T?'show night · try another timing':!running?'ready':[camp&&'ads running',infl&&'headliner posting'].filter(Boolean).join(' + ')||(t<w.c0?'quiet before the campaign':'word of mouth');
+}
+const meanBI=()=>{const w=windows(),a=series.slice(w.c0);return a.length?a.reduce((x,y)=>x+y,0)/a.length:0};
+function run(){if(series.length>=T){prev=series.slice();prevTix=sold;prevMean=meanBI()}init();running=true;started=true;
+  if(reduce){while(t<T)step();running=false}drawNet();drawChart()}
+document.querySelectorAll('#p-tpb [data-inf]').forEach(b=>b.addEventListener('click',()=>{
+  inf=b.dataset.inf;document.querySelectorAll('#p-tpb [data-inf]').forEach(x=>x.classList.toggle('on',x===b));if(!running)drawChart()}));
+const c0in=document.getElementById('tC0');c0in.addEventListener('input',()=>{c0=+c0in.value;document.getElementById('tC0v').textContent=c0;if(!running)drawChart()});
+document.getElementById('tRun').addEventListener('click',run);
+function loop(){if(visible&&running){step();step();if(t>=T)running=false;drawNet();drawChart()}requestAnimationFrame(loop)}
+fit();build();init();drawNet();drawChart();
+new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible&&!started)run()},{threshold:0}).observe(document.getElementById('p-tpb-body'));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{fit();drawNet();drawChart()},150)});
+loop();
+})();
+
+/* ---------- Field research: expand / collapse ---------- */
+document.querySelectorAll('.paper-h').forEach(h=>{
+  const toggle=e=>{if(e.target.closest('a'))return;const p=h.closest('.paper'),body=p.querySelector('.paper-body'),open=body.hidden;
+    body.hidden=!open;p.classList.toggle('closed',!open);h.setAttribute('aria-expanded',open);
+    if(open)requestAnimationFrame(()=>dispatchEvent(new Event('resize')))};   // canvases re-measure once visible
+  h.addEventListener('click',toggle);
+  h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(e)}});
+});
+
+/* ---------- Side A / Side B ---------- */
+document.querySelectorAll('[data-side]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-side]').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.side)}));
+
+/* ---------- Career elevation profile: industry + teaching tracks ---------- */
+const jobs=[ // source: jobs.md (project)
+  {y:2007.75,start:'Oct 2007',e:'Jul 2010',org:'SAIC',role:'Operations Research Analyst',track:'ind'},
+  {y:2010.5, start:'Jul 2010',e:'Apr 2011',org:'IBM',role:'Operations Research Analyst',track:'ind'},
+  {y:2011.25,start:'Apr 2011',e:'Jan 2013',org:'BAIR Analytics',role:'Pattern Analyst',track:'ind'},
+  {y:2013,   start:'Jan 2013',e:'Jan 2022',org:'The MITRE Corporation',role:'Principal Modeling / Simulation Engineer · Group Leader',track:'ind'},
+  {y:2022,   start:'Jan 2022',e:'Now',org:'SimWell',role:'Director of Engineering · Team Leader',track:'ind',now:true},
+  {y:2018.5, start:'Jul 2018',e:'Nov 2023',org:'Southern New Hampshire University',role:'Adjunct Faculty',track:'teach'},
+  {y:2020.5, start:'Jul 2020',e:'May 2024',org:'Western Governors University',role:'Evaluator Faculty',track:'teach'},
+  {y:2021.17,start:'Mar 2021',e:'Oct 2022',org:'William & Mary',role:'Section Leader',track:'teach'},
+  {y:2024,   start:'Jan 2024',e:'Now',org:'Rensselaer Polytechnic Institute',role:'Adjunct Faculty',track:'teach',now:true},
+];
+const now=new Date().getFullYear()+.75,y0=2007,svg=document.getElementById('profile'),NS='http://www.w3.org/2000/svg';
+const X=yr=>20+(yr-y0)/(now-y0)*960;
+let pts=[],h=0;
+for(let i=0;i<=240;i++){const yr=y0+(now-y0)*i/240;
+  h+=1+Math.sin(i*.21)*1.5+Math.sin(i*.057)*2+(Math.random()-.45)*1.3+(yr>2021.5?1.4:0);
+  pts.push([X(yr),yr,235-Math.max(0,h)*.6]);}
+const minY=Math.min(...pts.map(q=>q[2]));pts=pts.map(q=>[q[0],q[1],235-(235-q[2])*(205/(235-minY))]);
+const yAt=x=>pts.reduce((b,q)=>Math.abs(q[0]-x)<Math.abs(b[0]-x)?q:b)[2];
+const path=arr=>'M'+arr.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L');
+const main=pts.map(q=>[q[0],q[2]]);
+// teaching track forks off the main trail in 2018 and climbs its own, gentler line
+const tStart=2018.5,yF=yAt(X(tStart));
+const teach=pts.filter(q=>q[1]>=tStart).map((q,k)=>[q[0],yF+(q[2]-yF)*.38+Math.sin(k*.35)*3+Math.min(k,12)*1.2]);
+svg.innerHTML=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a59" stop-opacity=".35"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></linearGradient></defs>
+  ${[0,1,2,3].map(i=>`<line x1="20" x2="980" y1="${40+i*65}" y2="${40+i*65}" stroke="#22314d" stroke-dasharray="3 5"/>`).join('')}
+  <path d="${path(main)}L980,240L20,240Z" fill="url(#gf)"/>
+  <path id="tteach" d="${path(teach)}" fill="none" stroke="#4fc3c0" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>
+  <path id="trail" d="${path(main)}" fill="none" stroke="#ff7a59" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="960" y="${teach[teach.length-1][1]+22}" fill="#4fc3c0" font-family="Space Mono" font-size="10" text-anchor="end">TEACHING</text>
+  <text x="975" y="${main[main.length-1][1]-10}" fill="#ff7a59" font-family="Space Mono" font-size="10" text-anchor="end">INDUSTRY</text>
+  ${Array.from({length:Math.floor(now-y0)+1},(_,i)=>i%3===0?`<text x="${X(y0+i)}" y="256" fill="#93a0b8" font-family="Space Mono" font-size="10" text-anchor="middle">${y0+i}</text>`:'').join('')}`;
+const trail=svg.querySelector('#trail'),len=trail.getTotalLength(),tt2=svg.querySelector('#tteach'),len2=tt2.getTotalLength();
+trail.style.strokeDasharray=len;trail.style.strokeDashoffset=reduce?0:len;
+tt2.style.opacity=reduce?1:0;
+let ai=0,ti=0;
+jobs.forEach((j,i)=>{
+  const isT=j.track==='teach';j.code=isT?'T'+(++ti):'AS'+(++ai);
+  const yrPin=isT&&j.y===tStart?j.y+.25:j.y,x=X(yrPin);
+  const y=isT?teach.reduce((b,q)=>Math.abs(q[0]-x)<Math.abs(b[0]-x)?q:b)[1]:yAt(x);
+  const col=isT?'#4fc3c0':j.now?'#ff7a59':'#4fc3c0';
+  const a=document.createElementNS(NS,'g');a.setAttribute('class','aid');a.dataset.i=i;
+  a.innerHTML=`<line x1="${x}" x2="${x}" y1="${y}" y2="240" stroke="${col}" stroke-dasharray="2 3"/><circle cx="${x}" cy="${y}" r="${j.now?8:6}" fill="#0b1424" stroke="${col}" stroke-width="2.5"/><text x="${x}" y="${isT?y+22:y-14}" fill="#f6efe4" font-family="Space Mono" font-size="11" text-anchor="middle">${j.now?'▲ ':''}${j.code}</text><title>${j.org} — ${j.role}</title>`;
+  svg.appendChild(a);
+});
+const legs=document.getElementById('legs');
+const card=j=>`<div class="leg${j.now?' now':''}${j.track==='teach'?' teach':''}" data-i="${j.i}"><div class="yr">${j.code} · ${j.start} – ${j.e}${j.now?'<span class="tagnow">CURRENT</span>':''}</div><h3>${j.org}</h3><p>${j.role}</p></div>`;
+const withI=jobs.map((j,i)=>({...j,i}));
+legs.innerHTML=`<div class="track-h">— Industry track</div>`+withI.filter(j=>j.track==='ind').reverse().map(card).join('')
+  +`<div class="track-h">┄ Teaching track</div>`+withI.filter(j=>j.track==='teach').reverse().map(card).join('');
+const hl=i=>document.querySelectorAll('[data-i]').forEach(el=>el.classList.toggle('on',el.dataset.i==i));
+document.querySelectorAll('[data-i]').forEach(el=>{el.addEventListener('mouseenter',()=>hl(el.dataset.i));el.addEventListener('mouseleave',()=>hl(-1))});
+
+/* ---------- Scroll reveals ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;
+  if(el.id==='profile'){trail.style.transition='stroke-dashoffset 2.6s ease-out';trail.style.strokeDashoffset=0;
+    tt2.style.transition='opacity 1s ease 1.8s';tt2.style.opacity=1}
+  if(el.classList.contains('stats'))el.querySelectorAll('[data-c]').forEach(n=>{const tgt=+n.dataset.c;let v=0;
+    const tick=()=>{v=Math.min(tgt,v+1);n.firstChild.nodeValue=v;if(v<tgt)setTimeout(tick,50)};tick()});
+  io.unobserve(el)}),{threshold:.25});
+io.observe(document.getElementById('profile'));io.observe(document.querySelector('.stats'));
+</script>
+</body>
+</html>
