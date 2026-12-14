@@ -124,6 +124,8 @@
   .log .race{font-weight:500}
   .log .meta{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right}
   .log.play .dist{color:var(--moss)}
+  .log:not(.play) .row{grid-template-columns:58px 1fr;row-gap:2px}
+  .log:not(.play) .meta{grid-column:2;text-align:left}
   .legend{display:flex;gap:18px;font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
   .legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--org);vertical-align:middle;margin-right:6px}
   .legend i.t{border-top:3px dashed var(--moss)}
@@ -283,7 +285,9 @@
   <div class="xtrain">
     <div class="x"><div class="ic">▲ TRAIL</div><h3>Ultra running</h3><p>Long days on dirt. Pacing, fueling, and failure-mode analysis at mile 40 — a 50-miler is just a stochastic process with aid stations.</p>
       <div class="log">
-        <div class="row"><span class="dist">?? mi</span><span class="race">races coming soon</span><span class="meta">city, st · [hh:mm:ss]</span></div>
+        <div class="row"><span class="dist">50 mi</span><span class="race">Dam Yeti 50</span><span class="meta">Abingdon, VA · Jun 2027 · <b style="color:var(--sun)">UPCOMING</b></span></div>
+        <div class="row"><span class="dist">26.2 mi</span><span class="race">Coastal Delaware Marathon</span><span class="meta">Rehoboth Beach, DE · Apr 2027 · <b style="color:var(--sun)">UPCOMING</b></span></div>
+        <div class="row"><span class="dist">50 mi</span><span class="race">Dam Yeti 50</span><span class="meta">Abingdon, VA · Jun 2026 · 8:42</span></div>
         <!--
           <div class="row"><span class="dist">50 mi</span><span class="race">JFK 50 Mile</span><span class="meta">Boonsboro, MD · [time]</span></div>
         <div class="row"><span class="dist">50 mi</span><span class="race">Bull Run Run 50</span><span class="meta">Clifton, VA · [time]</span></div>
@@ -295,26 +299,15 @@
     <div class="x"><div class="ic">● ON REPEAT</div><h3>Two sides</h3><p>Side A for long miles and model runs, distortion on. Side B for summer: warm reggae-rock, the beach, and first light.</p>
       <div class="sides" role="tablist"><button class="pill on" data-side="a" role="tab">Side A · Hard rock</button><button class="pill" data-side="b" role="tab">Side B · Summer set</button></div>
       <div class="log play" data-panel="a">
-        <div class="row"><span class="dist">A1</span><span class="race">songs coming soon</span><span class="meta">ROCK</span></div>
-        <!--
-          <div class="row"><span class="dist">A1</span><span class="race">Thunderstruck</span><span class="meta">AC/DC</span></div>
-        <div class="row"><span class="dist">A2</span><span class="race">Enter Sandman</span><span class="meta">Metallica</span></div>
-        <div class="row"><span class="dist">A3</span><span class="race">Welcome to the Jungle</span><span class="meta">Guns N' Roses</span></div>
-        <div class="row"><span class="dist">A4</span><span class="race">Everlong</span><span class="meta">Foo Fighters</span></div>
-        <div class="row"><span class="dist">A5</span><span class="race">Killing in the Name</span><span class="meta">Rage Against the Machine</span></div>
-        <div class="row"><span class="dist">A6</span><span class="race">Iron Man</span><span class="meta">Black Sabbath</span></div>
-        -->
+        <div class="row"><span class="dist">A1</span><span class="race">Clutch</span><span class="meta">ON REPEAT</span></div>
+        <div class="row"><span class="dist">A2</span><span class="race">Bring Me The Horizon</span><span class="meta">ON REPEAT</span></div>
+        <div class="row"><span class="dist">A3</span><span class="race">Asking Alexandria</span><span class="meta">ON REPEAT</span></div>
+        <div class="row"><span class="dist">A4</span><span class="race">(Hed) P.E.</span><span class="meta">ON REPEAT</span></div>
       </div>
       <div class="log play" data-panel="b" hidden>
-        <div class="row"><span class="dist">B1</span><span class="race">songs coming soon</span><span class="meta">CHILL</span></div>
-        <!--
-          <div class="row"><span class="dist">B1</span><span class="race">Ashes</span><span class="meta">Pepper</span></div>
-        <div class="row"><span class="dist">B2</span><span class="race">True Love</span><span class="meta">SOJA</span></div>
-        <div class="row"><span class="dist">B3</span><span class="race">Stormtrooper</span><span class="meta">Pepper</span></div>
-        <div class="row"><span class="dist">B4</span><span class="race">Rest of My Life</span><span class="meta">SOJA</span></div>
-        <div class="row"><span class="dist">B5</span><span class="race">Safe and Sound</span><span class="meta">Rebelution</span></div>
-        <div class="row"><span class="dist">B6</span><span class="race">2 AM</span><span class="meta">Slightly Stoopid</span></div>
-        -->
+        <div class="row"><span class="dist">B1</span><span class="race">SOJA</span><span class="meta">SUMMER</span></div>
+        <div class="row"><span class="dist">B2</span><span class="race">Aurorawave</span><span class="meta">SUMMER</span></div>
+        <div class="row"><span class="dist">B3</span><span class="race">The Expendables</span><span class="meta">SUMMER</span></div>
       </div>
     </div>
     <!--<div class="x"><div class="ic">◒ FIRST LIGHT</div><h3>East Coast sunrise</h3><p>On the Atlantic side the sun comes up out of the water. Coffee, boardwalk miles, and the first light of the day.</p>

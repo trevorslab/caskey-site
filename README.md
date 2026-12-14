@@ -16,7 +16,7 @@ The page is themed like a race. Each section is a stage of an ultramarathon:
 | 01 | Pre-race briefing | `#about` | Bio, career stats, and a live **agent-based mosh pit** simulation |
 | 02 | Course profile | `#course` | Career timeline drawn as an elevation chart (2007 → now) |
 | 03 | Race bibs | `#creds` | Degrees: B.S. Applied Mathematics (William & Mary, 2007), M.S. Operations Research (George Mason, 2011), Ph.D. Systems Engineering (George Washington, 2018) |
-| 04 | Cross-training | `#xtrain` | Ultra running, a two-sided playlist (hard rock / summer reggae-rock), and East Coast sunrise spots |
+| 04 | Cross-training | `#xtrain` | Ultra running (race log), a two-sided list of current artists (hard rock / summer reggae-rock), and East Coast sunrise spots |
 | 05 | Field research | `#research` | Published models rebuilt as playable browser simulations |
 | — | Kit | `#kit` | Tools and kit |
 | — | Finish | `#finish` | Contact |
@@ -43,11 +43,10 @@ python3 -m http.server 8000
 
 ## Placeholders / TODO
 
-Some content in the page is commented out and still marked as placeholder:
+Some content in the page is commented out and not shown:
 
-- Race results: finish times are `[time]`, and an upcoming race is listed as "?? mi races coming soon"
-- The playlist sides are marked "songs coming soon"
-- Some sunrise-spot cards are hidden
+- Older race results (JFK 50, Bull Run Run 50, Holiday Lake 50K++, Grindstone 100), whose finish times are still `[time]`
+- Some sunrise-spot cards
 
 ## Contact
 
